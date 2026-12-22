@@ -52,7 +52,7 @@ Patients are processed one page at a time: fetch a page, score it, add the IDs t
 - **Checked the rate limit.** The API allowed about 5–10 requests in a short window, then returned 429 with `retry_after` in the JSON body, not in a header. My first version only read the header, so I fixed that. I also switched to 20 patients per page with a 1.5 s pause: 3 requests instead of 5, and no 429s since.
 - **76 automated tests** (`pytest`) cover each scoring rule at its boundaries, mixed BP stages, invalid and missing values, and pagination through 429/500/503 and dropped connections using a fake API (`httpx.MockTransport`), plus the submit retry rules and the patient count check.
 - **DEMO011 never appears.** IDs run from 001 to 048, but the API reports `total: 47`, so I treated it as not in the dataset rather than lost.
-- **Submission result:** _(fill in after submitting)_
+- **Submission result:** 100/100 on the first attempt: high risk 20/20, fever 9/9, data quality 8/8. I checked the lists with a dry run before submitting, so only 1 of the 3 attempts was used.
 
 ### What I'd check with more time
 
